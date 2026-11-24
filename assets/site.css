@@ -738,3 +738,25 @@ body { animation: pagein 450ms ease both; }
 .lb .lb-p { left: 16px; top: 50%; } .lb .lb-n { right: 16px; top: 50%; }
 
 .hero .pin-run { position: relative; z-index: 2; }
+
+/* ---------- Choix de la langue (FR / EN) ---------- */
+.lang { display: inline-flex; align-items: center; gap: 1px; font-family: var(--f-texte); font-weight: 700; font-size: 13px; letter-spacing: .06em; line-height: 1; flex-shrink: 0; }
+.lang i { font-style: normal; opacity: .35; padding: 0 1px; }
+.lang a { color: var(--fg); text-decoration: none; opacity: .5; padding: 7px 4px; border-radius: 6px; transition: opacity 200ms var(--ease); }
+.lang a:hover, .lang a:focus-visible { opacity: 1; }
+.lang a[aria-current] { opacity: 1; text-decoration: underline; text-decoration-color: var(--jaune); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.nav .lang a, .nav .lang a:not(.nav-cv) { display: inline; position: static; }
+.nav .lang a::after { content: none !important; }
+.bar .wrap > .lang { margin-left: auto; margin-right: -6px; }
+@media (max-width: 420px) { .lang { font-size: 12px; } .lang a { padding: 7px 3px; } }
+.lang-foot { color: inherit; font-weight: 700; }
+/* Études de cas sur mobile : nom, langue et bascule Stratégie/Terrain tiennent sur une ligne */
+@media (max-width: 560px) {
+  .bar .wrap:has(> .lang) { gap: 8px; }
+  .bar .wrap:has(> .lang) .brand { font-size: 15px; }
+  .bar .wrap > .lang { margin: 0 0 0 auto; }
+  .bar .wrap > .lang i, .bar .wrap > .lang a[aria-current] { display: none; }
+  .bar .wrap > .lang a { opacity: 1; padding: 6px 7px; border: 1.5px solid currentColor; border-radius: 6px; font-size: 12px; }
+  .bar .wrap > .lang ~ .toggle button { padding: 7px 9px; font-size: 13px; }
+}
+@media (max-width: 370px) { .bar .wrap:has(> .lang) .brand { font-size: 14px; } .bar .wrap > .lang ~ .toggle button { padding: 7px 7px; } }

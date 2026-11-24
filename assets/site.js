@@ -1,3 +1,6 @@
+/* Langue de la page : les textes ecrits par le script existent en francais et en anglais */
+var EN = /^en/i.test(document.documentElement.getAttribute("lang") || "");
+function I18N(fr, en) { return EN ? en : fr; }
 
 (function () {
   var root = document.documentElement;
@@ -12,7 +15,7 @@
     mode = m;
     if (m === "terrain" && !root.hasAttribute("data-lock")) root.setAttribute("data-lecture", "terrain"); else root.removeAttribute("data-lecture");
     document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === m)); });
-    chips.forEach(function (c) { c.textContent = m === "terrain" ? "Lecture terrain" : "Lecture stratégie"; });
+    chips.forEach(function (c) { c.textContent = m === "terrain" ? I18N("Lecture terrain", "Field view") : I18N("Lecture stratégie", "Strategy view"); });
     document.querySelectorAll(".duo > .v, .tracks > .v").forEach(function (v) { v.setAttribute("aria-hidden", String(v.dataset.v !== m)); });
     if (!root.hasAttribute("data-lock")) listeners.forEach(function (f) { f(m); });
     try { localStorage.setItem("lecture", m); } catch (e) {}
@@ -83,17 +86,17 @@
       fill: true,
       ticks: [[0.04, "2021"], [0.17, "2023"], [0.33, "2024"], [0.58, "2025"], [0.79, "2026"]],
       legend: true,
-      title: "Mon parcours en bref",
+      title: I18N("Mon parcours en bref", "My journey at a glance"),
       pins: [
-        { u: 0.04, type: "formation", when: "2021 - 2024", title: "Licence STAPS", text: "Mention management du sport. D'abord le sport compris par le corps, la société et la pratique (physiologie, sociologie, sports collectifs, individuels et de pleine nature), puis le sport vu comme un secteur : marketing du sport, droit, gestion, organisation d'événements et stages en structure." },
-        { u: 0.17, type: "exp", when: "Septembre 2023", title: "WURIT", text: "World University Rugby Invitational Tournament. Journaliste bénévole : interviews de joueurs et d'entraîneurs, en français et en anglais, au bord du terrain." },
-        { u: 0.28, type: "exp", when: "Printemps 2024", title: "Homie Boards", text: "Stage de 2 mois en Licence 3. Louer des planches, conseiller, négocier : la glisse côté commerce, à Biarritz." },
-        { u: 0.37, type: "exp", when: "Mai 2024", title: "Relais de la flamme", text: "Mission bénévole : encadrer une quinzaine de bénévoles sur le Relais de la flamme olympique à Bordeaux." },
-        { u: 0.47, type: "formation", when: "2024 - 2025", title: "Master 1", text: "Marketing stratégique et communication à l’IAE Bordeaux : stratégie marketing, études de marché, communication et persuasion, marketing digital, droit de la consommation, RSE, analyse de données, datavisualisation et PAO." },
-        { u: 0.58, type: "exp", when: "2025", title: "Newave", text: "Stage de 6 mois en marketing digital et communication : gestion du site WordPress, newsletters, graphisme, réseaux sociaux, plan de diffusion du film de la marque, stand aux championnats universitaires et participation à la refonte de l’identité vers un positionnement premium." },
-        { u: 0.68, type: "formation", when: "2025 - 2026", title: "Master 2", text: "Marketing stratégique à l’IAE Bordeaux : décisions stratégiques, distribution, e-commerce et analyse de panels, avec un mémoire de recherche sur le sponsoring maillot." },
-        { u: 0.79, type: "exp", when: "2025 - 2026", title: "Off The Hook", text: "Consultante en stratégie de marque, en alternance dans une agence de branding bordelaise. Pour des clients de secteurs très variés : audits, positionnements, plateformes de marque, tons de marque, lignes éditoriales et un livre blanc de 56 pages. Pour l'agence : contenus, calendriers éditoriaux, veille et articles de blog comme pour ses clients." },
-        { u: 0.95, type: "suite", when: "2026", title: "Aujourd'hui", text: "À la recherche d'un premier poste en stratégie de marque, en marketing, ou en communication dans le sport, la glisse et l'outdoor." }
+        { u: 0.04, type: "formation", when: "2021 - 2024", title: I18N("Licence STAPS", "Bachelor’s degree"), text: I18N("Mention management du sport. D'abord le sport compris par le corps, la société et la pratique (physiologie, sociologie, sports collectifs, individuels et de pleine nature), puis le sport vu comme un secteur : marketing du sport, droit, gestion, organisation d'événements et stages en structure.", "Sport science (STAPS), sport management track. First, sport understood through the body, society and practice (physiology, sociology, team, individual and outdoor sports), then sport as an industry: sports marketing, law, management, event planning and internships in sports organizations.") },
+        { u: 0.17, type: "exp", when: I18N("Septembre 2023", "September 2023"), title: "WURIT", text: I18N("World University Rugby Invitational Tournament. Journaliste bénévole : interviews de joueurs et d'entraîneurs, en français et en anglais, au bord du terrain.", "World University Rugby Invitational Tournament. Volunteer reporter: interviews with players and coaches, in French and English, right on the sidelines.") },
+        { u: 0.28, type: "exp", when: I18N("Printemps 2024", "Spring 2024"), title: "Homie Boards", text: I18N("Stage de 2 mois en Licence 3. Louer des planches, conseiller, négocier : la glisse côté commerce, à Biarritz.", "2-month internship during my senior year. Renting out boards, giving advice, negotiating: the business side of board sports, in Biarritz.") },
+        { u: 0.37, type: "exp", when: I18N("Mai 2024", "May 2024"), title: I18N("Relais de la flamme", "Olympic Torch Relay"), text: I18N("Mission bénévole : encadrer une quinzaine de bénévoles sur le Relais de la flamme olympique à Bordeaux.", "Volunteer role: leading a team of about fifteen volunteers during the Olympic Torch Relay in Bordeaux.") },
+        { u: 0.47, type: "formation", when: "2024 - 2025", title: I18N("Master 1", "Master’s, year 1"), text: I18N("Marketing stratégique et communication à l’IAE Bordeaux : stratégie marketing, études de marché, communication et persuasion, marketing digital, droit de la consommation, RSE, analyse de données, datavisualisation et PAO.", "Strategic marketing and communication at IAE Bordeaux, the University of Bordeaux’s business school: marketing strategy, market research, communication and persuasion, digital marketing, consumer law, CSR, data analysis, data visualization and desktop publishing.") },
+        { u: 0.58, type: "exp", when: "2025", title: "Newave", text: I18N("Stage de 6 mois en marketing digital et communication : gestion du site WordPress, newsletters, graphisme, réseaux sociaux, plan de diffusion du film de la marque, stand aux championnats universitaires et participation à la refonte de l’identité vers un positionnement premium.", "6-month internship in digital marketing and communications: managing the WordPress site, newsletters, graphic design, social media, the release plan for the brand’s film, a booth at the national university championships, and helping move the brand identity toward premium.") },
+        { u: 0.68, type: "formation", when: "2025 - 2026", title: I18N("Master 2", "Master’s, year 2"), text: I18N("Marketing stratégique à l’IAE Bordeaux : décisions stratégiques, distribution, e-commerce et analyse de panels, avec un mémoire de recherche sur le sponsoring maillot.", "Strategic marketing at IAE Bordeaux: strategic decision-making, distribution, e-commerce and panel data analysis, plus a research thesis on jersey sponsorship.") },
+        { u: 0.79, type: "exp", when: "2025 - 2026", title: "Off The Hook", text: I18N("Consultante en stratégie de marque, en alternance dans une agence de branding bordelaise. Pour des clients de secteurs très variés : audits, positionnements, plateformes de marque, tons de marque, lignes éditoriales et un livre blanc de 56 pages. Pour l'agence : contenus, calendriers éditoriaux, veille et articles de blog comme pour ses clients.", "Brand strategy consultant, on a work-study contract at a Bordeaux branding agency. For clients in very different industries: audits, positioning, brand platforms, tones of voice, editorial guidelines and a 56-page white paper. For the agency itself: content, editorial calendars, trend monitoring and blog articles, just like for its clients.") },
+        { u: 0.95, type: "suite", when: "2026", title: I18N("Aujourd'hui", "Today"), text: I18N("À la recherche d'un premier poste en stratégie de marque, en marketing, ou en communication dans le sport, la glisse et l'outdoor.", "Looking for my first full-time role in brand strategy, marketing or communications in sports, board sports and the outdoors.") }
       ]
     },
     newave: {
@@ -101,18 +104,18 @@
       terrPath: "M0,200 C200,196 330,186 430,152 C520,120 566,62 642,52 C722,42 768,96 742,128 C724,150 692,144 694,122 C696,106 716,108 720,122 C738,168 806,198 905,204 C1100,212 1300,201 1500,198",
       surfer: "newave",
       fill: true,
-      bands: [[0, 0.16, "Innovateurs, 2,5 %"], [0.16, 0.33, "Premiers adeptes, 13,5 %"], [0.33, 0.5, "Majorité précoce, 34 %"], [0.5, 0.67, "Majorité tardive, 34 %"], [0.67, 1, "Retardataires, 16 %"]],
+      bands: [[0, 0.16, I18N("Innovateurs, 2,5 %", "Innovators, 2.5%")], [0.16, 0.33, I18N("Premiers adeptes, 13,5 %", "Early adopters, 13.5%")], [0.33, 0.5, I18N("Majorité précoce, 34 %", "Early majority, 34%")], [0.5, 0.67, I18N("Majorité tardive, 34 %", "Late majority, 34%")], [0.67, 1, I18N("Retardataires, 16 %", "Laggards, 16%")]],
       gap: [0.318, 0.342],
-      gapLabel: ["Le fossé (Moore, 1991)", "Le cap entre les premiers adeptes et la majorité, en plein pendant mon stage", "où se jouait mon stage"],
-      title: "Courbe d'adoption d'une innovation (Rogers, 1962)",
-      axisY: "Nombre de surfeurs qui adoptent la planche",
-      axisX: "Le temps",
+      gapLabel: [I18N("Le fossé (Moore, 1991)", "The chasm (Moore, 1991)"), I18N("Le cap entre les premiers adeptes et la majorité, en plein pendant mon stage", "The leap from early adopters to the majority, right in the middle of my internship"), I18N("où se jouait mon stage", "where my internship played out")],
+      title: I18N("Courbe d'adoption d'une innovation (Rogers, 1962)", "Diffusion of innovations curve (Rogers, 1962)"),
+      axisY: I18N("Nombre de surfeurs qui adoptent la planche", "Number of surfers adopting the board"),
+      axisX: I18N("Le temps", "Time"),
       pins: [
-        { u: 0.08, type: "exp", when: "Avant le lancement", title: "Les innovateurs", text: "Les premiers surfeurs commandent la planche sans l'avoir essayée, et attendent des mois leur livraison." },
-        { u: 0.22, type: "exp", when: "Mai et juin 2025", title: "Le Kickstarter", text: "Plus de 230 000 dollars levés en un mois. Les premiers adeptes suivent, séduits par la promesse." },
-        { u: 0.3, type: "exp", below: true, when: "Mon stage, 2025", title: "Le fossé", text: "Entre les premiers adeptes et la majorité, il faut des preuves. C'est là que se jouait mon travail." },
-        { u: 0.365, type: "exp", below: true, when: "Décembre 2025", title: "TikTok", text: "Faire découvrir l'innovation à un public britannique qui ne connaît pas encore la marque." },
-        { u: 0.42, type: "suite", when: "2026", title: "Aujourd'hui", text: "27 000 abonnés sur Instagram et un compte consacré aux contenus de la communauté : la preuve sociale arrive. * Position indicative, c'est l'évolution de la marque." }
+        { u: 0.08, type: "exp", when: I18N("Avant le lancement", "Before launch"), title: I18N("Les innovateurs", "The innovators"), text: I18N("Les premiers surfeurs commandent la planche sans l'avoir essayée, et attendent des mois leur livraison.", "The very first surfers order the board without ever trying it, then wait months for it to arrive.") },
+        { u: 0.22, type: "exp", when: I18N("Mai et juin 2025", "May and June 2025"), title: I18N("Le Kickstarter", "The Kickstarter"), text: I18N("Plus de 230 000 dollars levés en un mois. Les premiers adeptes suivent, séduits par la promesse.", "Over $230,000 raised in a month. The early adopters follow, won over by the promise.") },
+        { u: 0.3, type: "exp", below: true, when: I18N("Mon stage, 2025", "My internship, 2025"), title: I18N("Le fossé", "The chasm"), text: I18N("Entre les premiers adeptes et la majorité, il faut des preuves. C'est là que se jouait mon travail.", "Between the early adopters and the majority, you need proof. That’s where my work came in.") },
+        { u: 0.365, type: "exp", below: true, when: I18N("Décembre 2025", "December 2025"), title: "TikTok", text: I18N("Faire découvrir l'innovation à un public britannique qui ne connaît pas encore la marque.", "Introducing the innovation to a UK audience that doesn’t know the brand yet.") },
+        { u: 0.42, type: "suite", when: "2026", title: I18N("Aujourd'hui", "Today"), text: I18N("27 000 abonnés sur Instagram et un compte consacré aux contenus de la communauté : la preuve sociale arrive. * Position indicative, c'est l'évolution de la marque.", "27,000 Instagram followers and an account dedicated to community content: the social proof is arriving. * Approximate position; this is the brand’s own progress.") }
       ]
     },
     maillot: {
@@ -129,20 +132,20 @@
       },
       fill: true,
       ticks: [[0.25, "3 logos"], [0.5, "5 logos"], [0.75, "7 logos"]],
-      title: "Encombrement perçu selon le nombre de logos",
-      axisY: "Encombrement perçu, de 1 (aéré) à 7 (surchargé)",
-      ref: { v: 0.5, label: "Milieu de l'échelle" },
-      axisX: "Nombre de logos sur le maillot",
+      title: I18N("Encombrement perçu selon le nombre de logos", "Perceived clutter by number of logos"),
+      axisY: I18N("Encombrement perçu, de 1 (aéré) à 7 (surchargé)", "Perceived clutter, from 1 (clean) to 7 (overloaded)"),
+      ref: { v: 0.5, label: I18N("Milieu de l'échelle", "Scale midpoint") },
+      axisX: I18N("Nombre de logos sur le maillot", "Number of logos on the jersey"),
       pins: [
-        { u: 0.25, type: "exp", when: "Maillot à 3 logos", title: "3,13 sur 7", text: "Avec trois logos, le maillot ne paraît pas surchargé : la note reste sous le milieu de l’échelle." },
-        { u: 0.5, type: "exp", when: "Maillot à 5 logos", title: "4,48 sur 7", text: "Deux logos de plus, et tout change : la note passe au-dessus du milieu de l’échelle. C’est entre 3 et 5 logos que l’impression de surcharge augmente le plus." },
-        { u: 0.75, type: "exp", when: "Maillot à 7 logos", title: "5,22 sur 7", text: "Encore deux logos, encore plus de surcharge, mais un saut deux fois plus petit qu’entre 3 et 5 logos. Et chacun des trois maillots est perçu de façon nettement distincte." }
+        { u: 0.25, type: "exp", when: I18N("Maillot à 3 logos", "Jersey with 3 logos"), title: I18N("3,13 sur 7", "3.13 out of 7"), text: I18N("Avec trois logos, le maillot ne paraît pas surchargé : la note reste sous le milieu de l’échelle.", "With three logos, the jersey doesn’t feel overloaded: the score stays below the midpoint of the scale.") },
+        { u: 0.5, type: "exp", when: I18N("Maillot à 5 logos", "Jersey with 5 logos"), title: I18N("4,48 sur 7", "4.48 out of 7"), text: I18N("Deux logos de plus, et tout change : la note passe au-dessus du milieu de l’échelle. C’est entre 3 et 5 logos que l’impression de surcharge augmente le plus.", "Two more logos and everything changes: the score climbs above the midpoint. The feeling of overload grows the most between 3 and 5 logos.") },
+        { u: 0.75, type: "exp", when: I18N("Maillot à 7 logos", "Jersey with 7 logos"), title: I18N("5,22 sur 7", "5.22 out of 7"), text: I18N("Encore deux logos, encore plus de surcharge, mais un saut deux fois plus petit qu’entre 3 et 5 logos. Et chacun des trois maillots est perçu de façon nettement distincte.", "Two more logos, even more clutter, but the jump is half as big as between 3 and 5 logos. And each of the three jerseys is perceived as clearly distinct.") }
       ]
     },
     expertise: {
       strat: profile([[0, .12], [.18, .13], [.3, .34], [.4, .36], [.52, .64], [.62, .66], [.72, .76], [.82, .78], [.92, .88], [1, .9]]),
       terr: function (u, t) { return 0.14 + 0.5 * Math.pow(Math.abs(Math.sin(Math.PI * 3 * u)), 0.8) + 0.012 * Math.sin(u * 30 + t * 2); },
-      title: "Une expertise rendue visible, étape par étape",
+      title: I18N("Une expertise rendue visible, étape par étape", "Making expertise visible, step by step"),
       rider: "dot",
       riderU: function (t) { return (t * 0.07) % 1; },
       decorate: function (ctx, x, Y, mix) {
@@ -153,11 +156,11 @@
       },
       fill: true,
       pins: [
-        { u: 0.08, type: "exp", when: "À mon arrivée", title: "Un LinkedIn à l'arrêt", text: "Pas de fil rouge, pas de positionnement visible, alors que le nouveau nom et la nouvelle charte étaient prêts." },
-        { u: 0.3, type: "exp", when: "La commande", title: "La ligne éditoriale", text: "Des piliers de contenu, un ton et des formats pour la page de l'entreprise." },
-        { u: 0.52, type: "exp", when: "Ma recommandation", title: "Le livre blanc", text: "Donner à la marque un sujet de fond. 56 pages, rédigées intégralement." },
-        { u: 0.72, type: "exp", when: "Le lancement", title: "Trois posts", text: "Un pour chaque fondateur, un pour la page de l'entreprise. Commenter servait à demander le livre blanc." },
-        { u: 0.92, type: "suite", when: "Quelques semaines après", title: "« Une vraie entreprise »", text: "Le retour d'un fondateur sur l'image que renvoyait désormais son entreprise." }
+        { u: 0.08, type: "exp", when: I18N("À mon arrivée", "When I arrived"), title: I18N("Un LinkedIn à l'arrêt", "A LinkedIn on pause"), text: I18N("Pas de fil rouge, pas de positionnement visible, alors que le nouveau nom et la nouvelle charte étaient prêts.", "No common thread, no visible positioning, even though the new name and visual identity were ready.") },
+        { u: 0.3, type: "exp", when: I18N("La commande", "The brief"), title: I18N("La ligne éditoriale", "The editorial guidelines"), text: I18N("Des piliers de contenu, un ton et des formats pour la page de l'entreprise.", "Content pillars, a tone and formats for the company page.") },
+        { u: 0.52, type: "exp", when: I18N("Ma recommandation", "My recommendation"), title: I18N("Le livre blanc", "The white paper"), text: I18N("Donner à la marque un sujet de fond. 56 pages, rédigées intégralement.", "Giving the brand a substantial topic to own. 56 pages, written from start to finish.") },
+        { u: 0.72, type: "exp", when: I18N("Le lancement", "The launch"), title: I18N("Trois posts", "Three posts"), text: I18N("Un pour chaque fondateur, un pour la page de l'entreprise. Commenter servait à demander le livre blanc.", "One for each founder, one for the company page. Commenting was how readers requested the white paper.") },
+        { u: 0.92, type: "suite", when: I18N("Quelques semaines après", "A few weeks later"), title: I18N("« Une vraie entreprise »", "“A real company”"), text: I18N("Le retour d'un fondateur sur l'image que renvoyait désormais son entreprise.", "A founder’s take on how their company now came across.") }
       ]
     }
   };
@@ -384,12 +387,12 @@
       closeTip(); sticky = !!stick;
       var p = cfg.pins[i], n = cfg.pins.length;
       tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "status");
-      tip.innerHTML = '<span class="when"></span><strong></strong><span class="txt"></span><span class="tip-nav"><button type="button" class="tip-prev" aria-label="Repère précédent">←</button><span class="tip-cnt"></span><button type="button" class="tip-next">Suivant →</button></span>';
+      tip.innerHTML = I18N('<span class="when"></span><strong></strong><span class="txt"></span><span class="tip-nav"><button type="button" class="tip-prev" aria-label="Repère précédent">←</button><span class="tip-cnt"></span><button type="button" class="tip-next">Suivant →</button></span>', '<span class="when"></span><strong></strong><span class="txt"></span><span class="tip-nav"><button type="button" class="tip-prev" aria-label="Previous point">←</button><span class="tip-cnt"></span><button type="button" class="tip-next">Next →</button></span>');
       tip.querySelector(".when").textContent = p.when; tip.querySelector("strong").textContent = p.title; tip.querySelector(".txt").textContent = p.text;
       tip.querySelector(".tip-cnt").textContent = (i + 1) + " / " + n;
       var pv = tip.querySelector(".tip-prev"), nx = tip.querySelector(".tip-next");
       if (i === 0) pv.disabled = true;
-      if (i === n - 1) nx.textContent = "Fermer";
+      if (i === n - 1) nx.textContent = I18N("Fermer", "Close");
       pv.addEventListener("click", function (e) { e.stopPropagation(); if (i > 0) openTip(i - 1, true); });
       nx.addEventListener("click", function (e) { e.stopPropagation(); if (i < n - 1) openTip(i + 1, true); else closeTip(); });
       tip.addEventListener("click", function (e) { e.stopPropagation(); sticky = true; });
@@ -423,11 +426,11 @@
     }
     if (cfg.title) {
       titleEl = document.createElement("h2"); titleEl.className = "titre curve-title"; titleEl.textContent = cfg.title; host.appendChild(titleEl);
-      var hintEl = document.createElement("span"); hintEl.className = "curve-hint"; hintEl.setAttribute("aria-hidden", "true"); hintEl.innerHTML = '<i></i><span class="h-d">Survolez ou cliquez sur les points pour en savoir plus</span><span class="h-m">Touchez les points pour en savoir plus</span>'; titleEl.appendChild(hintEl);
+      var hintEl = document.createElement("span"); hintEl.className = "curve-hint"; hintEl.setAttribute("aria-hidden", "true"); hintEl.innerHTML = I18N('<i></i><span class="h-d">Survolez ou cliquez sur les points pour en savoir plus</span><span class="h-m">Touchez les points pour en savoir plus</span>', '<i></i><span class="h-d">Hover over or click the dots to learn more</span><span class="h-m">Tap the dots to learn more</span>'); titleEl.appendChild(hintEl);
     }
     if (cfg.legend) {
       legendEl = document.createElement("div"); legendEl.className = "legend-pins"; legendEl.setAttribute("aria-hidden", "true");
-      legendEl.innerHTML = '<span><i style="background:#16323A"></i>Formation</span><span><i style="background:#FFF133"></i>Expérience</span><span><i style="background:#FFFFFF"></i>Aujourd\'hui</span>';
+      legendEl.innerHTML = I18N('<span><i style="background:#16323A"></i>Formation</span><span><i style="background:#FFF133"></i>Expérience</span><span><i style="background:#FFFFFF"></i>Aujourd\'hui</span>', '<span><i style="background:#16323A"></i>Education</span><span><i style="background:#FFF133"></i>Experience</span><span><i style="background:#FFFFFF"></i>Today</span>');
       host.appendChild(legendEl);
     }
     host.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !sticky) laterClose(); });
@@ -482,13 +485,13 @@
   listeners.push(function () { drawMini(miniU); });
 
   /* ---------- Apparitions, compteurs, preuves ---------- */
-  function fmt(n, dec, suffix) { var s = n.toFixed(dec).replace(".", ","), p = s.split(","); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, " "); return p.join(",") + (suffix || ""); }
+  function fmt(n, dec, suffix, prefix) { var s = n.toFixed(dec), p = s.split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, EN ? "," : " "); return (prefix || "") + p.join(EN ? "." : ",") + (suffix || ""); }
   var vh = window.innerHeight;
   function below(el) { return el.getBoundingClientRect().top > vh * 0.92; }
   if (!reduce && "IntersectionObserver" in window) {
     var pendingCounts = [];
     document.querySelectorAll(".reveal, .proof").forEach(function (el) { if (below(el)) el.classList.add("pending"); });
-    document.querySelectorAll(".count").forEach(function (el) { if (below(el)) { pendingCounts.push(el); el.textContent = fmt(0, +el.dataset.dec, el.dataset.suffix); } });
+    document.querySelectorAll(".count").forEach(function (el) { if (below(el)) { pendingCounts.push(el); el.textContent = fmt(0, +el.dataset.dec, el.dataset.suffix, el.dataset.prefix); } });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -500,7 +503,7 @@
     document.querySelectorAll(".reveal, .proof").forEach(function (el) { io.observe(el); });
     pendingCounts.forEach(function (el) { io.observe(el); });
   }
-  function countUp(el) { var to = +el.dataset.to, dec = +el.dataset.dec, suf = el.dataset.suffix, t0 = null; function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, dec, suf); if (p < 1) requestAnimationFrame(step); } requestAnimationFrame(step); }
+  function countUp(el) { var to = +el.dataset.to, dec = +el.dataset.dec, suf = el.dataset.suffix, pre = el.dataset.prefix, t0 = null; function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, dec, suf, pre); if (p < 1) requestAnimationFrame(step); } requestAnimationFrame(step); }
 
   /* ---------- Progression et bande horizontale ---------- */
   var prog = document.querySelector(".progress"), band = document.getElementById("band"), tracks = band ? band.querySelectorAll(".track-h") : [], overflow = 0;
@@ -619,9 +622,9 @@
   var hint = document.getElementById("hint");
   if (hint && !seen("guide")) {
     var tBtn = document.querySelector('.choice[data-mode="terrain"]'), active = false;
-    var T1 = "Chaque étude se lit de deux façons : d'un point de vue stratégique et d'un point de vue terrain. <b>Essayez : cliquez sur Terrain.</b>";
-    var T2 = "Voici la lecture Terrain : les mêmes études, racontées aux côtés des personnes concernées. Vous pouvez changer de lecture à tout moment, ici ou dans le bandeau en haut de l'écran.";
-    var X = '<button class="x" type="button" aria-label="Fermer l\'explication">×</button>', OK = '<br><button class="ok" type="button">Compris</button>';
+    var T1 = I18N("Chaque étude se lit de deux façons : d'un point de vue stratégique et d'un point de vue terrain. <b>Essayez : cliquez sur Terrain.</b>", "Each case study can be read two ways: from a strategy angle and from a field angle. <b>Give it a try: click Field.</b>");
+    var T2 = I18N("Voici la lecture Terrain : les mêmes études, racontées aux côtés des personnes concernées. Vous pouvez changer de lecture à tout moment, ici ou dans le bandeau en haut de l'écran.", "Here’s the Field view: the same case studies, told alongside the people who lived them. You can switch views anytime, here or in the bar at the top of the screen.");
+    var X = I18N('<button class="x" type="button" aria-label="Fermer l\'explication">×</button>', '<button class="x" type="button" aria-label="Close the explanation">×</button>'), OK = I18N('<br><button class="ok" type="button">Compris</button>', '<br><button class="ok" type="button">Got it</button>');
     function close() { hint.classList.remove("on"); tBtn.classList.remove("pulse"); active = false; setTimeout(function () { hint.hidden = true; }, 400); }
     function step(n) {
       hint.innerHTML = (n === 2 ? T2 : T1) + (n === 1 ? "" : OK) + X;
@@ -641,7 +644,7 @@
   // Étiquette à côté du bouton du bandeau, la première fois qu'il apparaît
   var mt = document.getElementById("mini-toggle"), bar = document.querySelector(".bar");
   if (mt && bar && !seen("bandeau")) {
-    var tag = document.createElement("span"); tag.className = "toggle-tag"; tag.setAttribute("aria-hidden", "true"); tag.textContent = "Changez de lecture ici, à tout moment"; bar.appendChild(tag);
+    var tag = document.createElement("span"); tag.className = "toggle-tag"; tag.setAttribute("aria-hidden", "true"); tag.textContent = I18N("Changez de lecture ici, à tout moment", "Switch views here, anytime"); bar.appendChild(tag);
     var done = false;
     function show() { if (done) return; done = true; mark("bandeau"); tag.classList.add("on"); setTimeout(function () { tag.classList.remove("on"); }, 4500); }
     function check() { if (!mt.classList.contains("away")) setTimeout(show, 600); }
@@ -663,11 +666,11 @@
     close(); sticky = !!stick;
     var k = btns.indexOf(b), n = btns.length;
     tip = document.createElement("div"); tip.className = "ltip"; tip.setAttribute("role", "status");
-    tip.innerHTML = '<span class="when"></span><strong></strong><span class="txt"></span><span class="tip-nav"><button type="button" class="tip-prev" aria-label="Repère précédent">←</button><span class="tip-cnt"></span><button type="button" class="tip-next">Suivant →</button></span>';
+    tip.innerHTML = I18N('<span class="when"></span><strong></strong><span class="txt"></span><span class="tip-nav"><button type="button" class="tip-prev" aria-label="Repère précédent">←</button><span class="tip-cnt"></span><button type="button" class="tip-next">Suivant →</button></span>', '<span class="when"></span><strong></strong><span class="txt"></span><span class="tip-nav"><button type="button" class="tip-prev" aria-label="Previous point">←</button><span class="tip-cnt"></span><button type="button" class="tip-next">Next →</button></span>');
     tip.querySelector(".when").textContent = b.dataset.when; tip.querySelector("strong").textContent = b.dataset.title; tip.querySelector(".txt").textContent = b.dataset.text;
     tip.querySelector(".tip-cnt").textContent = (k + 1) + " / " + n;
     var pv = tip.querySelector(".tip-prev"), nx = tip.querySelector(".tip-next");
-    if (k === 0) pv.disabled = true; if (k === n - 1) nx.textContent = "Fermer";
+    if (k === 0) pv.disabled = true; if (k === n - 1) nx.textContent = I18N("Fermer", "Close");
     pv.addEventListener("click", function (e) { e.stopPropagation(); if (k > 0) show(btns[k - 1], true); });
     nx.addEventListener("click", function (e) { e.stopPropagation(); if (k < n - 1) show(btns[k + 1], true); else close(); });
     tip.addEventListener("click", function (e) { e.stopPropagation(); sticky = true; });
@@ -801,8 +804,8 @@
   /* Visionneuse des photos */
   var imgs = Array.prototype.slice.call(document.querySelectorAll(".strip img"));
   if (imgs.length) {
-    var lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo en grand");
-    lb.innerHTML = '<img alt=""><p></p><button class="lb-x" type="button" aria-label="Fermer">×</button><button class="lb-p" type="button" aria-label="Photo précédente">←</button><button class="lb-n" type="button" aria-label="Photo suivante">→</button>';
+    var lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", I18N("Photo en grand", "Enlarged photo"));
+    lb.innerHTML = I18N('<img alt=""><p></p><button class="lb-x" type="button" aria-label="Fermer">×</button><button class="lb-p" type="button" aria-label="Photo précédente">←</button><button class="lb-n" type="button" aria-label="Photo suivante">→</button>', '<img alt=""><p></p><button class="lb-x" type="button" aria-label="Close">×</button><button class="lb-p" type="button" aria-label="Previous photo">←</button><button class="lb-n" type="button" aria-label="Next photo">→</button>');
     document.body.appendChild(lb);
     var cur = 0, big = lb.querySelector("img"), cap = lb.querySelector("p");
     function show(i) { cur = (i + imgs.length) % imgs.length; big.src = imgs[cur].src; cap.textContent = imgs[cur].getAttribute("data-cap") || ""; }
