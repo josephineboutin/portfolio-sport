@@ -811,3 +811,16 @@ body { animation: pagein 450ms ease both; }
 .ltip .tip-vid svg { width: 14px; height: 14px; }
 .lp.has-vid::after { content: ""; position: absolute; inset: 1px; border-radius: 50%; border: 2px solid var(--jaune); opacity: .55; pointer-events: none; }
 .lp.has-vid .lp-label::before { content: "\25B6\FE0E\00A0"; font-size: 10px; vertical-align: 1px; }
+
+/* Sunimod : texte puis photos à gauche, vidéo sur toute la hauteur à droite */
+.ex.has-clip { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t c" "s c"; grid-template-rows: auto 1fr; row-gap: 26px; }
+.ex.has-clip > div:first-child { grid-area: t; }
+.ex.has-clip > .clip { grid-area: c; margin: 0; width: auto; }
+.ex.has-clip > .strip { grid-area: s; align-self: start; }
+.ex.has-clip .clip-box { height: 560px; width: auto; }
+.ex.has-clip .strip img { height: clamp(220px, 23vw, 330px); }
+.ex.has-clip .clip figcaption { max-width: 300px; }
+@media (max-width: 860px) {
+  .ex.has-clip { grid-template-columns: 1fr; grid-template-areas: "t" "c" "s"; grid-template-rows: auto; row-gap: 22px; }
+  .ex.has-clip .clip-box { height: auto !important; width: min(100%, 340px); }
+}

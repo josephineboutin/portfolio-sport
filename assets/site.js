@@ -879,3 +879,19 @@ function I18N(fr, en) { return EN ? en : fr; }
     el.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); window.openVideo(el.getAttribute("data-yt"), el.getAttribute("data-format") === "v", el); });
   });
 })();
+
+/* Sunimod sur ordinateur : la vidéo prend exactement la hauteur du texte et des photos */
+(function () {
+  var art = document.querySelector(".ex.has-clip"); if (!art) return;
+  var txt = art.firstElementChild, strip = art.querySelector(".strip"), box = art.querySelector(".clip-box"), cap = art.querySelector(".clip figcaption");
+  function fit() {
+    if (window.innerWidth <= 860) { box.style.height = ""; return; }
+    var gap = parseFloat(getComputedStyle(art).rowGap) || 0;
+    var h = txt.offsetHeight + gap + strip.offsetHeight - (cap ? cap.offsetHeight + 8 : 0);
+    box.style.height = Math.max(420, Math.min(720, Math.round(h))) + "px";
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  [].forEach.call(strip.querySelectorAll("img"), function (im) { if (!im.complete) im.addEventListener("load", fit); });
+})();
