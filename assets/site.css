@@ -760,3 +760,54 @@ body { animation: pagein 450ms ease both; }
   .bar .wrap > .lang ~ .toggle button { padding: 7px 9px; font-size: 13px; }
 }
 @media (max-width: 370px) { .bar .wrap:has(> .lang) .brand { font-size: 14px; } .bar .wrap > .lang ~ .toggle button { padding: 7px 7px; } }
+
+/* ---------- Vidéos ---------- */
+/* Clip vertical hébergé sur le site (Sunimod) */
+.clip { margin: 22px 0 0; display: grid; gap: 8px; width: min(100%, 250px); }
+.clip-box { position: relative; aspect-ratio: 9 / 16; border-radius: 6px; overflow: hidden; background: #111110; }
+.clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clip-sound { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 6px; padding: 8px 11px; background: #FFF133; color: #111110; font: 700 14px/1 var(--f-texte); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+.clip-sound svg { width: 16px; height: 16px; }
+.clip figcaption { font-size: 13px; line-height: 1.4; color: var(--soft); }
+@media (max-width: 860px) { .clip { width: min(100%, 340px); } }
+
+/* Bloc « Filmer et monter » : un film paysage et un format vertical, à la même hauteur */
+.ex.vids { grid-template-columns: 1fr; }
+.ex.vids .ex-t { max-width: 72ch; }
+.duo { display: flex; gap: 14px; align-items: flex-start; margin-top: 6px; }
+.duo figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.duo .f-h { flex: 1.7778 1 0; }
+.duo .f-v { flex: 0.5625 1 0; }
+.duo figcaption { font-size: 13px; line-height: 1.45; color: var(--soft); }
+.duo figcaption b { color: var(--fg); }
+@media (max-width: 700px) { .duo { flex-direction: column; gap: 28px; } .duo .f-h { width: 100%; flex: none; } .duo .f-v { width: min(72%, 300px); flex: none; } }
+
+/* Carte vidéo (aperçu + bouton lecture) */
+.vcard { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #111110; cursor: pointer; color: #fff; text-align: left; }
+.vcard.h { aspect-ratio: 16 / 9; } .vcard.v { aspect-ratio: 9 / 16; }
+.vcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.vcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,17,16,.72), rgba(17,17,16,0) 45%); }
+.vcard:hover img, .vcard:focus-visible img { transform: scale(1.04); }
+.vcard .play { position: absolute; z-index: 1; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 6px; background: #FFF133; color: #111110; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform 250ms var(--ease); }
+.vcard .play svg { width: 24px; height: 24px; margin-left: 3px; }
+.vcard:hover .play, .vcard:focus-visible .play { transform: scale(1.08); }
+.vcard .vt { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px; font-family: var(--f-titre); font-size: clamp(20px, 2.2vw, 28px); line-height: 1; text-transform: uppercase; }
+.vcard .dur { position: absolute; z-index: 1; top: 10px; right: 10px; background: rgba(17,17,16,.7); color: #fff; border-radius: 6px; padding: 5px 8px; font: 700 13px/1 var(--f-texte); }
+.vcard.v .vt { font-size: clamp(18px, 1.6vw, 22px); }
+@media (max-width: 700px) { .vcard .play { width: 56px; height: 56px; margin: -28px 0 0 -28px; } }
+
+/* Lecteur YouTube en plein écran */
+.vlb { position: fixed; inset: 0; z-index: 70; background: rgba(17,17,16,.95); display: grid; place-items: center; padding: max(64px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); opacity: 0; pointer-events: none; transition: opacity 250ms var(--ease); }
+.vlb.on { opacity: 1; pointer-events: auto; }
+.vlb .vf { position: relative; border-radius: 6px; overflow: hidden; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.vlb .vf.h { width: min(1200px, 100%, (100vh - 120px) * 16 / 9); aspect-ratio: 16 / 9; }
+.vlb .vf.v { width: min(506px, 100%, (100vh - 110px) * 9 / 16); aspect-ratio: 9 / 16; }
+@supports (height: 100dvh) { .vlb .vf.h { width: min(1200px, 100%, (100dvh - 120px) * 16 / 9); } .vlb .vf.v { width: min(506px, 100%, (100dvh - 110px) * 9 / 16); } }
+.vlb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vlb .vlb-x { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; width: 44px; height: 44px; border: 0; border-radius: 6px; background: #F3F3EF; color: #111110; font-size: 24px; cursor: pointer; }
+
+/* Bouton vidéo dans la frise sportive */
+.ltip .tip-vid { display: flex; width: max-content; align-items: center; gap: 8px; margin: 10px 0 2px; border: 0; border-radius: 6px; padding: 9px 12px; background: #FFF133; color: #111110; font: 700 14px/1 var(--f-texte); cursor: pointer; }
+.ltip .tip-vid svg { width: 14px; height: 14px; }
+.lp.has-vid::after { content: ""; position: absolute; inset: 1px; border-radius: 50%; border: 2px solid var(--jaune); opacity: .55; pointer-events: none; }
+.lp.has-vid .lp-label::before { content: "\25B6\FE0E\00A0"; font-size: 10px; vertical-align: 1px; }

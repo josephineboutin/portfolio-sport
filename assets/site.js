@@ -668,6 +668,12 @@ function I18N(fr, en) { return EN ? en : fr; }
     tip = document.createElement("div"); tip.className = "ltip"; tip.setAttribute("role", "status");
     tip.innerHTML = I18N('<span class="when"></span><strong></strong><span class="txt"></span><span class="tip-nav"><button type="button" class="tip-prev" aria-label="Repère précédent">←</button><span class="tip-cnt"></span><button type="button" class="tip-next">Suivant →</button></span>', '<span class="when"></span><strong></strong><span class="txt"></span><span class="tip-nav"><button type="button" class="tip-prev" aria-label="Previous point">←</button><span class="tip-cnt"></span><button type="button" class="tip-next">Next →</button></span>');
     tip.querySelector(".when").textContent = b.dataset.when; tip.querySelector("strong").textContent = b.dataset.title; tip.querySelector(".txt").textContent = b.dataset.text;
+    if (b.dataset.yt) {
+      var vb = document.createElement("button"); vb.type = "button"; vb.className = "tip-vid";
+      vb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>' + I18N("Voir la vidéo", "Watch the video");
+      vb.addEventListener("click", function (e) { e.stopPropagation(); try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "video-ski-frise" + (EN ? "-en" : ""), title: "Vidéo ski ouverte depuis la frise", event: true }); } catch (err) {} if (window.openVideo) window.openVideo(b.dataset.yt, b.dataset.format === "v", b); });
+      tip.querySelector(".txt").after(vb);
+    }
     tip.querySelector(".tip-cnt").textContent = (k + 1) + " / " + n;
     var pv = tip.querySelector(".tip-prev"), nx = tip.querySelector(".tip-next");
     if (k === 0) pv.disabled = true; if (k === n - 1) nx.textContent = I18N("Fermer", "Close");
@@ -687,6 +693,7 @@ function I18N(fr, en) { return EN ? en : fr; }
   }
   btns.forEach(function (b, k) {
     if (k === 0) b.classList.add("invite");
+    if (b.dataset.yt) b.classList.add("has-vid");
     b.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(b, false); });
     b.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && open === b) later(); });
     b.addEventListener("focus", function () { if (b.matches(":focus-visible")) show(b, false); });
@@ -818,4 +825,57 @@ function I18N(fr, en) { return EN ? en : fr; }
     lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
     document.addEventListener("keydown", function (e) { if (!lb.classList.contains("on")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
   }
+})();
+
+/* ---------- Vidéos : clip Sunimod, cartes YouTube et lecteur plein écran ---------- */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ICON_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  var ICON_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>';
+
+  /* Clip hébergé : lecture muette en boucle quand il est à l'écran, bouton pour le son */
+  [].forEach.call(document.querySelectorAll(".clip"), function (fig) {
+    var v = fig.querySelector("video"), b = fig.querySelector(".clip-sound"); if (!v) return;
+    v.muted = true;
+    function label() {
+      b.innerHTML = (v.muted ? ICON_OFF : ICON_ON) + "<span>" + (v.muted ? I18N("Activer le son", "Sound on") : I18N("Couper le son", "Sound off")) + "</span>";
+      b.setAttribute("aria-pressed", v.muted ? "false" : "true");
+    }
+    if (b) { label(); b.addEventListener("click", function () { v.muted = !v.muted; if (!v.muted && v.paused) v.play().catch(function () {}); label(); }); }
+    if (reduce) { v.controls = true; return; }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); }); }, { threshold: 0.45 }).observe(v);
+    }
+  });
+
+  /* Aperçus YouTube : grande image si elle existe, sinon l'image standard */
+  [].forEach.call(document.querySelectorAll(".vcard img[data-fallback]"), function (img) {
+    var list = img.getAttribute("data-fallback").split(" ");
+    function next() { if (list.length) img.src = list.shift(); else img.style.visibility = "hidden"; }
+    function check() { if (img.naturalWidth && img.naturalWidth < 200) next(); }
+    img.addEventListener("load", check); img.addEventListener("error", next);
+    if (img.complete) { if (!img.naturalWidth) next(); else check(); }
+  });
+
+  /* Lecteur plein écran, chargé seulement au clic (pas de cookie YouTube avant) */
+  var lb = null, last = null;
+  function close() { if (!lb) return; lb.classList.remove("on"); var f = lb.querySelector(".vf"); setTimeout(function () { if (f) f.innerHTML = ""; }, 260); document.documentElement.style.overflow = ""; if (last) last.focus(); }
+  window.openVideo = function (id, vertical, from) {
+    last = from || document.activeElement;
+    if (!lb) {
+      lb = document.createElement("div"); lb.className = "vlb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", I18N("Vidéo", "Video"));
+      lb.innerHTML = '<button type="button" class="vlb-x" aria-label="' + I18N("Fermer la vidéo", "Close the video") + '">×</button><div class="vf"></div>';
+      document.body.appendChild(lb);
+      lb.querySelector(".vlb-x").addEventListener("click", close);
+      lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("on")) close(); });
+    }
+    var f = lb.querySelector(".vf"); f.className = "vf " + (vertical ? "v" : "h");
+    f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&hl=' + (EN ? "en" : "fr") + '" title="' + I18N("Vidéo YouTube", "YouTube video") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(function () { lb.classList.add("on"); lb.querySelector(".vlb-x").focus(); });
+  };
+  [].forEach.call(document.querySelectorAll(".vcard[data-yt]"), function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); window.openVideo(el.getAttribute("data-yt"), el.getAttribute("data-format") === "v", el); });
+  });
 })();
